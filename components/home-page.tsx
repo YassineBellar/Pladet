@@ -57,6 +57,8 @@ const emailJsConfig = {
   publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
 } as const
 
+const contactFormRecipientEmail = "contact.pladet@gmail.com"
+
 const trustedCompanies = [
   { name: "Lesieur Cristal", logo: "/lesieur-cristal-logo.jpg", alt: "Lesieur Cristal" },
   { name: "Montachem", logo: "/montachem-logo.png", alt: "Montachem International" },
@@ -142,7 +144,7 @@ export default function PladetEmballages() {
             from_name: name,
             from_email: email,
             reply_to: email,
-            to_email: siteConfig.email,
+            to_email: contactFormRecipientEmail,
             message: message,
             subject: `Nouveau message de ${name}`,
           },
