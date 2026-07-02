@@ -1,0 +1,54 @@
+"use client"
+
+import Link from "next/link"
+import { motion } from "framer-motion"
+import { ArrowUpRight } from "lucide-react"
+
+import type { Product } from "@/lib/products"
+
+type ProductCardProps = {
+  product: Product
+  index?: number
+}
+
+export function ProductCard({ product, index = 0 }: ProductCardProps) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24), ease: "easeOut" }}
+      className="group h-full"
+    >
+      <Link
+        href={`/produits/${product.slug}`}
+        aria-label={`Voir le produit ${product.name}`}
+        className="flex h-full flex-col overflow-hidden rounded-md border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#8DC63F]/70 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DC63F] focus-visible:ring-offset-2"
+      >
+        <div className="relative aspect-[4/3] overflow-hidden bg-neutral-50">
+          <img
+            src={product.mainImage}
+            alt={product.imageAlt}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain p-4 transition duration-500 group-hover:scale-105"
+          />
+          <div className="absolute left-4 top-4 rounded-sm bg-neutral-950/90 px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-white shadow-sm">
+            {product.category}
+          </div>
+        </div>
+
+        <div className="flex flex-1 flex-col p-6">
+          <h3 className="font-heading text-2xl font-bold uppercase leading-none tracking-[0.03em] text-neutral-950 transition-colors duration-300 group-hover:text-[#5f8f20]">
+            {product.name}
+          </h3>
+          <p className="mt-3 flex-1 text-sm leading-6 text-neutral-600">{product.shortDescription}</p>
+          <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-neutral-950">
+            Voir le produit
+            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+          </span>
+        </div>
+      </Link>
+    </motion.article>
+  )
+}
