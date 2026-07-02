@@ -6,7 +6,7 @@ import { absoluteAssetUrl, absoluteUrl, siteConfig } from "@/lib/site"
 import "./globals.css"
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-const gaId = process.env.NEXT_PUBLIC_GA_ID
+const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-C24FX01Z4R"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
