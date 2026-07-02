@@ -1,13 +1,12 @@
 import type React from "react"
 import type { Metadata } from "next"
-import Script from "next/script"
+import { GoogleAnalytics } from "@next/third-parties/google"
 
 import { absoluteAssetUrl, absoluteUrl, siteConfig } from "@/lib/site"
 import "./globals.css"
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 const gaId = process.env.NEXT_PUBLIC_GA_ID
-const shouldLoadAnalytics = process.env.NODE_ENV === "production" && Boolean(gaId)
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -82,21 +81,9 @@ export default function RootLayout({
   return (
     <html lang={siteConfig.language} className="antialiased">
       <body className="font-sans">
-        {shouldLoadAnalytics ? (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}');
-              `}
-            </Script>
-          </>
-        ) : null}
         {children}
       </body>
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   )
 }
