@@ -37,10 +37,6 @@ export function getWebsiteJsonLd(locale: Locale = "fr") {
     name: siteConfig.name,
     url: absoluteUrl(locale === "en" ? "/en" : "/"),
     inLanguage: locale,
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-    },
   }
 }
 

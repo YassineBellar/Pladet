@@ -1,5 +1,5 @@
-const fallbackSiteUrl = "https://www.pladet-emballages.com"
-const canonicalHostname = "www.pladet-emballages.com"
+const fallbackSiteUrl = "https://pladet-emballages.com"
+const canonicalHostname = "pladet-emballages.com"
 
 function normalizeSiteUrl(url: string) {
   const cleanUrl = url.trim().replace(/\/+$/, "")
@@ -10,7 +10,7 @@ function normalizeSiteUrl(url: string) {
     const parsedUrl = new URL(cleanUrl)
     const hostname = parsedUrl.hostname.toLowerCase()
 
-    if (hostname === "pladet-emballages.com" || hostname === canonicalHostname) {
+    if (hostname === canonicalHostname || hostname === "www.pladet-emballages.com") {
       return fallbackSiteUrl
     }
 
@@ -45,6 +45,8 @@ export const siteConfig = {
   whatsappNumber: "21629281333",
   whatsappUrl: "https://wa.me/21629281333",
   logo: "/pladet-logo.png",
+  favicon48: "/Sans%20titre%20(48%20x%2048%20px).png",
+  favicon98: "/Sans%20titre%20(98%20x%2098%20px).png",
   miniLogo: "/mini%20logo.png",
   defaultOgImage: "/products.png",
   cataloguePdfUrl: "/catalogue-pladet-emballages.pdf",

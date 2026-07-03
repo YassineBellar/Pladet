@@ -7,6 +7,14 @@ import "./globals.css"
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-C24FX01Z4R"
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  logo: absoluteAssetUrl(siteConfig.logo),
+  email: siteConfig.email,
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -68,9 +76,24 @@ export const metadata: Metadata = {
     address: false,
   },
   icons: {
-    icon: siteConfig.miniLogo,
-    shortcut: siteConfig.miniLogo,
-    apple: siteConfig.miniLogo,
+    icon: [
+      {
+        url: siteConfig.favicon48,
+        type: "image/png",
+        sizes: "48x48",
+      },
+      {
+        url: siteConfig.favicon98,
+        type: "image/png",
+        sizes: "98x98",
+      },
+    ],
+    shortcut: siteConfig.favicon48,
+    apple: {
+      url: siteConfig.favicon98,
+      type: "image/png",
+      sizes: "98x98",
+    },
   },
 }
 
@@ -81,6 +104,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang={siteConfig.language} className="antialiased">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+        />
+      </head>
       <body className="font-sans">
         {children}
       </body>
