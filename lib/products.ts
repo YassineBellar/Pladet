@@ -221,7 +221,7 @@ export const products: Product[] = [
       { label: "Compatibilité", value: "Selon le modèle de contenant" },
       { label: "Personnalisation", value: "Finitions et coloris adaptés selon besoin" },
     ],
-    seoTitle: "Bouchon 29/21 monopièce | Pladet Emballages",
+    seoTitle: "Bouchon 29/21 monopièce PET | Pladet Emballages",
     seoDescription:
       "Découvrez le bouchon plastique 29/21 monopièce de Pladet Emballages, conçu pour la fermeture professionnelle de contenants compatibles.",
   },
@@ -263,7 +263,7 @@ export const products: Product[] = [
     technicalDetails: bouchonDetails("38 mm"),
     seoTitle: "Bouchon plastique 38 mm | Pladet Emballages",
     seoDescription:
-      "Bouchon plastique 38 mm pour bidons et contenants compatibles, avec coloris selon choix du client.",
+      "Découvrez le bouchon plastique 38 mm en PEHD de Pladet Emballages, disponible en plusieurs couleurs pour les contenants compatibles.",
   },
   {
     id: "bouchon-4048mm",

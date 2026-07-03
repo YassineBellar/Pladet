@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 
+import { getProductPath, getSitemapAlternates } from "@/lib/i18n"
 import { products } from "@/lib/products"
 import { absoluteAssetUrl, absoluteUrl, siteConfig } from "@/lib/site"
 
@@ -7,41 +8,55 @@ export const dynamic = "force-static"
 
 const lastModified = new Date(siteConfig.lastUpdated)
 
-function sitemapEntry(
+function entry(
   path: string,
-  options: Omit<MetadataRoute.Sitemap[number], "url" | "lastModified"> = {},
+  alternates: ReturnType<typeof getSitemapAlternates>,
+  options: Omit<MetadataRoute.Sitemap[number], "url" | "lastModified" | "alternates"> = {},
 ): MetadataRoute.Sitemap[number] {
   return {
     url: absoluteUrl(path),
     lastModified,
+    alternates,
     ...options,
   }
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const homeAlternates = getSitemapAlternates("/", "/en")
+  const productsAlternates = getSitemapAlternates("/produits", "/en/products")
+
   return [
-    sitemapEntry("/", {
+    entry("/", homeAlternates, {
       changeFrequency: "monthly",
       priority: 1,
       images: [absoluteAssetUrl(siteConfig.defaultOgImage), absoluteAssetUrl(siteConfig.logo)],
     }),
-    sitemapEntry("/produits", {
+    entry("/en", homeAlternates, {
+      changeFrequency: "monthly",
+      priority: 1,
+      images: [absoluteAssetUrl(siteConfig.defaultOgImage), absoluteAssetUrl(siteConfig.logo)],
+    }),
+    entry("/produits", productsAlternates, {
       changeFrequency: "monthly",
       priority: 0.9,
       images: [absoluteAssetUrl(siteConfig.defaultOgImage)],
     }),
-    ...products.map((product) =>
-      sitemapEntry(`/produits/${product.slug}`, {
-        changeFrequency: "monthly",
+    entry("/en/products", productsAlternates, {
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [absoluteAssetUrl(siteConfig.defaultOgImage)],
+    }),
+    ...products.flatMap((product) => {
+      const frPath = getProductPath(product, "fr")
+      const enPath = getProductPath(product, "en")
+      const alternates = getSitemapAlternates(frPath, enPath)
+      const options = {
+        changeFrequency: "monthly" as const,
         priority: 0.85,
         images: [absoluteAssetUrl(product.mainImage)],
-      }),
-    ),
-    {
-      url: absoluteAssetUrl(siteConfig.cataloguePdfUrl),
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.5,
-    },
+      }
+
+      return [entry(frPath, alternates, options), entry(enPath, alternates, options)]
+    }),
   ]
 }

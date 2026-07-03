@@ -20,11 +20,12 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: "Fabrication industrielle",
-  keywords: [...siteConfig.keywords],
   alternates: {
     canonical: absoluteUrl("/"),
     languages: {
       fr: absoluteUrl("/"),
+      en: absoluteUrl("/en"),
+      "x-default": absoluteUrl("/"),
     },
   },
   openGraph: {

@@ -1,7 +1,23 @@
 const fallbackSiteUrl = "https://www.pladet-emballages.com"
+const canonicalHostname = "www.pladet-emballages.com"
 
 function normalizeSiteUrl(url: string) {
-  return url.replace(/\/+$/, "")
+  const cleanUrl = url.trim().replace(/\/+$/, "")
+
+  if (!cleanUrl) return fallbackSiteUrl
+
+  try {
+    const parsedUrl = new URL(cleanUrl)
+    const hostname = parsedUrl.hostname.toLowerCase()
+
+    if (hostname === "pladet-emballages.com" || hostname === canonicalHostname) {
+      return fallbackSiteUrl
+    }
+
+    return fallbackSiteUrl
+  } catch {
+    return fallbackSiteUrl
+  }
 }
 
 const configuredSiteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || fallbackSiteUrl)
@@ -12,19 +28,11 @@ export const siteConfig = {
   locale: "fr_TN",
   url: configuredSiteUrl,
   description:
-    "Pladet Emballages fabrique en Tunisie des bidons, bouchons et poignées plastiques destinés aux professionnels et aux industriels.",
+    "Pladet Emballages fabrique des bidons, bouchons et poignées plastiques destinés aux professionnels et aux industriels.",
   legalDescription:
     "Entreprise tunisienne spécialisée dans la fabrication de produits plastiques destinés aux professionnels et aux industriels.",
   defaultTitle: "Pladet Emballages",
   titleTemplate: "%s | Pladet Emballages",
-  keywords: [
-    "Pladet Emballages",
-    "fabricant emballage plastique Tunisie",
-    "bidons plastiques",
-    "bouchons plastiques",
-    "poignées plastiques",
-    "conditionnement industriel",
-  ],
   email: "contact@pladet-emballages.com",
   emailHref: "mailto:contact@pladet-emballages.com",
   phonePrimary: "29 281 333",

@@ -1,23 +1,27 @@
 import type { Product } from "@/lib/products"
+import { dictionary, getLocalizedProduct, getProductPath, type Locale } from "@/lib/i18n"
 import { absoluteAssetUrl, absoluteUrl, getSocialProfiles, siteConfig } from "@/lib/site"
 
 export function safeJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c")
 }
 
-export function getOrganizationJsonLd() {
+export function getOrganizationJsonLd(locale: Locale = "fr") {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.name,
-    url: absoluteUrl("/"),
+    url: absoluteUrl(locale === "en" ? "/en" : "/"),
     logo: absoluteAssetUrl(siteConfig.logo),
-    description: siteConfig.description,
+    description:
+      locale === "en"
+        ? "Pladet Emballages manufactures plastic jerry cans, caps and handles for professional and industrial customers."
+        : siteConfig.description,
     email: siteConfig.email,
     telephone: [siteConfig.phonePrimary, siteConfig.phoneSecondary],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "53 Rue de l'Énergie",
+      streetAddress: "53 Rue de l'Energie",
       addressLocality: "Charguia 1",
       postalCode: "8601",
       addressCountry: "TN",
@@ -26,13 +30,13 @@ export function getOrganizationJsonLd() {
   }
 }
 
-export function getWebsiteJsonLd() {
+export function getWebsiteJsonLd(locale: Locale = "fr") {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.name,
-    url: absoluteUrl("/"),
-    inLanguage: siteConfig.language,
+    url: absoluteUrl(locale === "en" ? "/en" : "/"),
+    inLanguage: locale,
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
@@ -40,15 +44,18 @@ export function getWebsiteJsonLd() {
   }
 }
 
-export function getProductJsonLd(product: Product) {
-  const materialDetail = product.technicalDetails.find((detail) => detail.label.toLowerCase() === "matière")
+export function getProductJsonLd(product: Product, locale: Locale = "fr") {
+  const localizedProduct = getLocalizedProduct(product, locale)
+  const materialDetail = product.technicalDetails.find((detail) =>
+    detail.label.toLowerCase().includes("mati"),
+  )
 
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
+    name: localizedProduct.name,
     image: [absoluteAssetUrl(product.mainImage)],
-    description: product.description,
+    description: localizedProduct.description,
     brand: {
       "@type": "Brand",
       name: siteConfig.name,
@@ -56,15 +63,18 @@ export function getProductJsonLd(product: Product) {
     manufacturer: {
       "@type": "Organization",
       name: siteConfig.name,
-      url: absoluteUrl("/"),
+      url: absoluteUrl(locale === "en" ? "/en" : "/"),
     },
-    category: product.category,
+    category: localizedProduct.category,
     material: materialDetail?.value,
-    url: absoluteUrl(`/produits/${product.slug}`),
+    url: absoluteUrl(getProductPath(product, locale)),
   }
 }
 
-export function getProductBreadcrumbJsonLd(product: Product) {
+export function getProductBreadcrumbJsonLd(product: Product, locale: Locale = "fr") {
+  const localizedProduct = getLocalizedProduct(product, locale)
+  const t = dictionary[locale].productPage
+
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -72,20 +82,20 @@ export function getProductBreadcrumbJsonLd(product: Product) {
       {
         "@type": "ListItem",
         position: 1,
-        name: "Accueil",
-        item: absoluteUrl("/"),
+        name: t.breadcrumbHome,
+        item: absoluteUrl(locale === "en" ? "/en" : "/"),
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Produits",
-        item: absoluteUrl("/#produits"),
+        name: t.breadcrumbProducts,
+        item: absoluteUrl(locale === "en" ? "/en/#products" : "/#produits"),
       },
       {
         "@type": "ListItem",
         position: 3,
-        name: product.name,
-        item: absoluteUrl(`/produits/${product.slug}`),
+        name: localizedProduct.name,
+        item: absoluteUrl(getProductPath(product, locale)),
       },
     ],
   }
