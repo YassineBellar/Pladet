@@ -78,21 +78,22 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: siteConfig.favicon48,
+        url: siteConfig.googleIcon,
         type: "image/png",
         sizes: "48x48",
       },
       {
-        url: siteConfig.favicon98,
+        url: siteConfig.tabIcon,
         type: "image/png",
-        sizes: "98x98",
       },
     ],
-    shortcut: siteConfig.favicon48,
-    apple: {
-      url: siteConfig.favicon98,
+    shortcut: {
+      url: siteConfig.tabIcon,
       type: "image/png",
-      sizes: "98x98",
+    },
+    apple: {
+      url: siteConfig.tabIcon,
+      type: "image/png",
     },
   },
 }
