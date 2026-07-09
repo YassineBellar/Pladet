@@ -3,18 +3,11 @@ import type { Metadata } from "next"
 import { GoogleAnalytics } from "@next/third-parties/google"
 
 import { absoluteAssetUrl, absoluteUrl, siteConfig } from "@/lib/site"
+import { getOrganizationJsonLd, safeJsonLd } from "@/lib/seo"
 import "./globals.css"
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-C24FX01Z4R"
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: absoluteAssetUrl(siteConfig.logo),
-  email: siteConfig.email,
-}
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -28,6 +21,7 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: "Fabrication industrielle",
+  manifest: "/manifest.webmanifest",
   alternates: {
     canonical: absoluteUrl("/"),
     languages: {
@@ -83,17 +77,25 @@ export const metadata: Metadata = {
         sizes: "48x48",
       },
       {
-        url: siteConfig.tabIcon,
+        url: siteConfig.favicon54,
         type: "image/png",
+        sizes: "54x54",
+      },
+      {
+        url: siteConfig.favicon96,
+        type: "image/png",
+        sizes: "96x96",
       },
     ],
     shortcut: {
-      url: siteConfig.tabIcon,
+      url: siteConfig.googleIcon,
       type: "image/png",
+      sizes: "48x48",
     },
     apple: {
-      url: siteConfig.tabIcon,
+      url: siteConfig.appleIcon,
       type: "image/png",
+      sizes: "180x180",
     },
   },
 }
@@ -108,7 +110,7 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(getOrganizationJsonLd()) }}
         />
       </head>
       <body className="font-sans">

@@ -1,42 +1,36 @@
 import type { Product } from "@/lib/products"
 import { dictionary, getLocalizedProduct, getProductPath, type Locale } from "@/lib/i18n"
-import { absoluteAssetUrl, absoluteUrl, getSocialProfiles, siteConfig } from "@/lib/site"
+import { absoluteAssetUrl, absoluteUrl, siteConfig } from "@/lib/site"
 
 export function safeJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c")
 }
 
-export function getOrganizationJsonLd(locale: Locale = "fr") {
+export function getOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${absoluteUrl("/")}#organization`,
     name: siteConfig.name,
-    url: absoluteUrl(locale === "en" ? "/en" : "/"),
-    logo: absoluteAssetUrl(siteConfig.logo),
-    description:
-      locale === "en"
-        ? "Pladet Emballages manufactures plastic jerry cans, caps and handles for professional and industrial customers."
-        : siteConfig.description,
-    email: siteConfig.email,
-    telephone: [siteConfig.phonePrimary, siteConfig.phoneSecondary],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "53 Rue de l'Energie",
-      addressLocality: "Charguia 1",
-      postalCode: "8601",
-      addressCountry: "TN",
+    alternateName: "Pladet",
+    url: absoluteUrl("/"),
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteAssetUrl(siteConfig.organizationLogo),
     },
-    sameAs: getSocialProfiles(),
+    email: siteConfig.email,
   }
 }
 
-export function getWebsiteJsonLd(locale: Locale = "fr") {
+export function getWebsiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${absoluteUrl("/")}#website`,
+    url: absoluteUrl("/"),
     name: siteConfig.name,
-    url: absoluteUrl(locale === "en" ? "/en" : "/"),
-    inLanguage: locale,
+    alternateName: ["Pladet", "PLADET"],
+    inLanguage: "fr",
   }
 }
 

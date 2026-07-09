@@ -85,7 +85,7 @@ The sitemap excludes section anchors, PDF files, external links and preview URLs
 
 Structured data is generated in `lib/seo.ts`.
 
-Homepage pages use language-specific `Organization` and `WebSite` data.
+The root layout emits one `Organization` node, and the domain-level homepage emits one canonical `WebSite` node for the site name.
 
 Product pages use language-specific `Product` and `BreadcrumbList` data. No price, offer, availability, rating, review, SKU or GTIN fields are added.
 
@@ -109,7 +109,7 @@ Do not duplicate image paths or technical values unless a value genuinely differ
 
 After deployment:
 
-1. Submit `https://www.pladet-emballages.com/sitemap.xml`.
+1. Submit `https://pladet-emballages.com/sitemap.xml`.
 2. Inspect `/`, `/en/`, one French product page and its English equivalent.
 3. Confirm Google sees the canonical URL as self-referencing.
 4. Confirm Google detects reciprocal alternate-language links.

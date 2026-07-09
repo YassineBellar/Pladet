@@ -2,18 +2,9 @@ import type { Metadata } from "next"
 
 import HomePage from "@/components/home-page"
 import { getHomeMetadata } from "@/lib/i18n"
-import { getWebsiteJsonLd, safeJsonLd } from "@/lib/seo"
 
 export const metadata: Metadata = getHomeMetadata("en")
 
 export default function EnglishPage() {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(getWebsiteJsonLd("en")) }}
-      />
-      <HomePage locale="en" />
-    </>
-  )
+  return <HomePage locale="en" />
 }

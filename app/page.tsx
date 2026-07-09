@@ -11,7 +11,7 @@ export default function Page() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(getWebsiteJsonLd("fr")) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(getWebsiteJsonLd()) }}
       />
       <HomePage locale="fr" />
     </>
