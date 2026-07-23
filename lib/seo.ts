@@ -26,11 +26,9 @@ export function getWebsiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${absoluteUrl("/")}#website`,
-    url: absoluteUrl("/"),
     name: siteConfig.name,
-    alternateName: ["Pladet", "PLADET"],
-    inLanguage: "fr",
+    alternateName: ["Pladet", siteConfig.name],
+    url: absoluteUrl("/"),
   }
 }
 

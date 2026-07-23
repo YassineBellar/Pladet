@@ -70,27 +70,13 @@ export const metadata: Metadata = {
     address: false,
   },
   icons: {
-    icon: [
-      {
-        url: siteConfig.googleIcon,
-        type: "image/png",
-        sizes: "48x48",
-      },
-      {
-        url: siteConfig.favicon54,
-        type: "image/png",
-        sizes: "54x54",
-      },
-      {
-        url: siteConfig.favicon96,
-        type: "image/png",
-        sizes: "96x96",
-      },
-    ],
-    shortcut: {
-      url: siteConfig.googleIcon,
+    icon: {
+      url: siteConfig.miniLogo,
       type: "image/png",
-      sizes: "48x48",
+    },
+    shortcut: {
+      url: siteConfig.miniLogo,
+      type: "image/png",
     },
     apple: {
       url: siteConfig.appleIcon,

@@ -23,7 +23,6 @@ function entry(
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const homeAlternates = getSitemapAlternates("/", "/en")
-  const productsAlternates = getSitemapAlternates("/produits", "/en/products")
 
   return [
     entry("/", homeAlternates, {
@@ -35,16 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
       images: [absoluteAssetUrl(siteConfig.defaultOgImage), absoluteAssetUrl(siteConfig.logo)],
-    }),
-    entry("/produits", productsAlternates, {
-      changeFrequency: "monthly",
-      priority: 0.9,
-      images: [absoluteAssetUrl(siteConfig.defaultOgImage)],
-    }),
-    entry("/en/products", productsAlternates, {
-      changeFrequency: "monthly",
-      priority: 0.9,
-      images: [absoluteAssetUrl(siteConfig.defaultOgImage)],
     }),
     ...products.flatMap((product) => {
       const frPath = getProductPath(product, "fr")

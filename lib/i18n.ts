@@ -24,7 +24,6 @@ export const dictionary = {
     locale: "fr_TN",
     languageName: "Francais",
     homePath: "/",
-    productsPath: "/produits",
     productsBasePath: "/produits",
     sectionIds: {
       home: "accueil",
@@ -149,7 +148,6 @@ export const dictionary = {
     locale: "en_US",
     languageName: "English",
     homePath: "/en",
-    productsPath: "/en/products",
     productsBasePath: "/en/products",
     sectionIds: {
       home: "home",
@@ -470,11 +468,6 @@ export function getProductByEnglishSlug(slug: string) {
   return products.find((product) => productTranslations[product.id].enSlug === slug)
 }
 
-export function getEquivalentPath(pathType: "home" | "products", locale: Locale) {
-  if (pathType === "home") return dictionary[locale].homePath
-  return dictionary[locale].productsPath
-}
-
 export function getLanguageAlternates(frPath: string, enPath: string): Metadata["alternates"] {
   return {
     canonical: absoluteUrl(frPath),
@@ -510,7 +503,9 @@ export function getSitemapAlternates(frPath: string, enPath: string) {
 export function getHomeMetadata(locale: Locale): Metadata {
   const isEnglish = locale === "en"
   const currentPath = isEnglish ? "/en" : "/"
-  const title = siteConfig.name
+  const title = isEnglish
+    ? "Pladet Emballages | Plastic Packaging"
+    : "Pladet Emballages | Emballages plastiques"
   const description = isEnglish
     ? "Pladet Emballages manufactures plastic jerry cans, caps and handles for professional and industrial customers."
     : "Pladet Emballages fabrique des bidons, bouchons et poignées plastiques destinés aux professionnels et aux industriels."

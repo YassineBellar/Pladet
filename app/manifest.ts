@@ -15,13 +15,8 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#8dc63f",
     icons: [
       {
-        src: siteConfig.googleIcon,
-        sizes: "48x48",
-        type: "image/png",
-      },
-      {
-        src: siteConfig.favicon96,
-        sizes: "96x96",
+        src: siteConfig.favicon,
+        sizes: "98x98",
         type: "image/png",
       },
       {
