@@ -28,8 +28,6 @@ function bidonDetails(format: string): TechnicalDetail[] {
     { label: "Utilisation", value: "Conditionnement, stockage et transport de liquides" },
     { label: "Matière", value: "PEHD" },
     { label: "Couleurs", value: "Selon choix du client et faisabilité de production" },
-    { label: "Compatibilité", value: "Compatible avec bouchons adaptés selon modèle" },
-    { label: "Personnalisation", value: "Formats et finitions personnalisables selon besoin" },
   ]
 }
 
@@ -40,8 +38,6 @@ function bouchonDetails(format: string): TechnicalDetail[] {
     { label: "Utilisation", value: "Fermeture de contenants plastiques" },
     { label: "Matière", value: "PEHD" },
     { label: "Couleurs", value: "Couleurs selon choix du client" },
-    { label: "Compatibilité", value: "Compatible selon modèle de contenant" },
-    { label: "Personnalisation", value: "Finitions et coloris adaptables selon besoin" },
   ]
 }
 
@@ -52,8 +48,6 @@ function poigneeDetails(format: string): TechnicalDetail[] {
     { label: "Utilisation", value: "Manutention et transport de contenants" },
     { label: "Matière", value: "PEHD" },
     { label: "Couleurs", value: "Couleurs selon choix du client" },
-    { label: "Compatibilité", value: "Compatible selon modèle de bidon ou contenant" },
-    { label: "Personnalisation", value: "Adaptation selon besoin industriel" },
   ]
 }
 

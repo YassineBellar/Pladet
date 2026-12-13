@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Separator } from "@/components/ui/separator"
+import { CatalogueDownload } from "@/components/catalogue-download"
 import { ProductCard } from "@/components/product-card"
 import { dictionary, getLocalizedProduct, type Locale } from "@/lib/i18n"
 import { products } from "@/lib/products"
@@ -80,7 +81,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
   const navItems = [
     { id: t.sectionIds.home, label: t.nav.home },
     { id: t.sectionIds.about, label: t.nav.about },
-    { id: t.sectionIds.products, label: t.nav.products },
+    { id: t.sectionIds.products, label: t.nav.products, href: t.productsBasePath },
     { id: t.sectionIds.references, label: t.nav.references },
     { id: t.sectionIds.certifications, label: t.nav.certifications },
     { id: t.sectionIds.contact, label: t.nav.contact },
@@ -322,10 +323,11 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
                 {navItems.map((item) => (
                   <motion.a
                     key={item.id}
-                    href={`${localeHomePath}#${item.id}`}
+                    href={item.href ?? `${localeHomePath}#${item.id}`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={(event) => {
+                      if (item.href) return
                       event.preventDefault()
                       scrollToSection(item.id)
                     }}
@@ -382,12 +384,13 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
               {navItems.map((item, index) => (
                 <motion.a
                   key={item.id}
-                  href={`${localeHomePath}#${item.id}`}
+                  href={item.href ?? `${localeHomePath}#${item.id}`}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.05, duration: 0.3 }}
                   whileHover={{ x: 8 }}
                   onClick={(event) => {
+                    if (item.href) return
                     event.preventDefault()
                     scrollToSection(item.id)
                   }}
@@ -507,12 +510,11 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
                   {t.hero.contactCta}
                 </Button>
                 <Button
-                  type="button"
+                  asChild
                   variant="outline"
-                  onClick={() => scrollToSection(t.sectionIds.products)}
                   className="h-12 w-full rounded-md border border-[#8DC63F] bg-transparent px-8 text-sm font-bold uppercase tracking-[0.08em] text-white transition-all duration-300 hover:scale-105 hover:border-[#8DC63F] hover:bg-[#8DC63F] hover:text-[#1A1A1A] sm:w-auto sm:px-10"
                 >
-                  {t.hero.productsCta}
+                  <Link href={t.productsBasePath}>{t.hero.productsCta}</Link>
                 </Button>
               </motion.div>
             </motion.div>
@@ -546,17 +548,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
                 {t.products.subtitle}
               </p>
             </div>
-            <a
-              href={siteConfig.cataloguePdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download
-              title={t.products.downloadTitle}
-              onClick={() => trackEvent("catalogue_download", { file_name: "catalogue-pladet-emballages.pdf" })}
-              className="inline-flex w-fit items-center justify-center rounded-md border border-neutral-900 px-5 py-3 text-sm font-bold uppercase tracking-[0.08em] text-neutral-950 transition hover:bg-neutral-950 hover:text-white"
-            >
-              {t.products.downloadCatalogue}
-            </a>
+            <CatalogueDownload locale={locale} />
           </motion.div>
 
           <motion.div

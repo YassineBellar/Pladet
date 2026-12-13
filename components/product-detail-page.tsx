@@ -17,7 +17,7 @@ export function ProductDetailPage({ product, locale }: ProductDetailProps) {
   const t = dictionary[locale]
   const productView = getLocalizedProduct(product, locale)
   const homeHref = locale === "en" ? "/en/#home" : "/#accueil"
-  const productsHref = locale === "en" ? "/en/#products" : "/#produits"
+  const productsHref = t.productsBasePath
   const contactHref = locale === "en" ? "/en/#contact" : "/#contact"
   const quoteHref = `${locale === "fr" ? "/" : "/en/"}?produit=${product.slug}#contact`
   const family = product.id.split("-")[0]

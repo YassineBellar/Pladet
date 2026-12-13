@@ -24,7 +24,7 @@ export const dictionary = {
     locale: "fr_TN",
     languageName: "Français",
     homePath: "/",
-    productsBasePath: "/produits",
+    productsBasePath: "/produits/",
     sectionIds: {
       home: "accueil",
       about: "a-propos",
@@ -123,7 +123,7 @@ export const dictionary = {
       breadcrumbLabel: "Fil d'Ariane",
       breadcrumbHome: "Accueil",
       breadcrumbProducts: "Produits",
-      backToProducts: "Retour àux produits",
+      backToProducts: "Retour aux produits",
       contactCta: "Demander un devis",
       detailsEyebrow: "Fiche produit",
       detailsTitle: "Caractéristiques techniques",
@@ -137,7 +137,7 @@ export const dictionary = {
       title: "Catalogue de bidons, bouchons et poignées plastiques",
       description:
         "Consultez le catalogue Pladet Emballages: bidons plastiques, bouchons et poignées pour conditionnement professionnel et industriel.",
-      back: "Retour àux produits",
+      back: "Retour aux produits",
       eyebrow: "Catalogue industriel",
       h1: "Produits Pladet Emballages",
       intro:
@@ -148,7 +148,7 @@ export const dictionary = {
     locale: "en_US",
     languageName: "English",
     homePath: "/en",
-    productsBasePath: "/en/products",
+    productsBasePath: "/en/products/",
     sectionIds: {
       home: "home",
       about: "about",
@@ -407,7 +407,7 @@ export const productTranslations: Record<string, ProductTranslation> = {
   },
 }
 
-const technicalLabelsEn = ["Range", "Format", "Use", "Material", "Colours", "Compatibility", "Customisation"]
+const technicalLabelsEn = ["Range", "Format", "Use", "Material", "Colours"]
 
 function translateTechnicalValue(detail: TechnicalDetail, index: number, product: Product) {
   if (index === 0) return productTranslations[product.id]?.category ?? detail.value
@@ -417,8 +417,6 @@ function translateTechnicalValue(detail: TechnicalDetail, index: number, product
     return "Packaging, storage and handling of liquids"
   }
   if (index === 4) return "Colours according to customer requirements"
-  if (index === 5) return "Compatibility according to container model"
-  if (index === 6) return "Finishes and colours adaptable to requirements"
   return detail.value.replace("PEHD", "HDPE").replace(/(\d),(\d)/g, "$1.$2")
 }
 
@@ -505,10 +503,28 @@ export function getHomeMetadata(locale: Locale): Metadata {
     ? "Pladet Emballages manufactures plastic jerry cans, caps and handles for professional and industrial customers in Tunisia."
     : "Fabricant à Tunis de bidons en PEHD de 1,5 à 20 litres, de bouchons et de poignées plastiques. Consultez les caractéristiques et demandez un devis industriel."
 
+  return buildLandingMetadata(locale, currentPath, "/", "/en/", title, description)
+}
+
+export function getCatalogueMetadata(locale: Locale): Metadata {
+  const { productListing, productsBasePath } = dictionary[locale]
+  return buildLandingMetadata(
+    locale,
+    productsBasePath,
+    dictionary.fr.productsBasePath,
+    dictionary.en.productsBasePath,
+    `${productListing.title} | ${siteConfig.name}`,
+    productListing.description,
+  )
+}
+
+function buildLandingMetadata(
+  locale: Locale, currentPath: string, frPath: string, enPath: string, title: string, description: string,
+): Metadata {
   return {
     title: { absolute: title },
     description,
-    alternates: getPageLanguageAlternates(currentPath, locale, "/", "/en"),
+    alternates: getPageLanguageAlternates(currentPath, locale, frPath, enPath),
     openGraph: {
       title,
       description,
