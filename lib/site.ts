@@ -40,7 +40,7 @@ export const siteConfig = {
   phoneSecondary: "28 875 587",
   phoneSecondaryHref: "tel:+21628875587",
   phoneDisplay: "29 281 333 / 28 875 587",
-  address: "53 Rue de l'Énergie, 8601 Charguia 1",
+  address: "53 rue de l’Énergie, Charguia 1, Tunis, Tunisie",
   mapsUrl: "https://maps.app.goo.gl/BQF3kLT7mnxPZ9Mc9",
   whatsappNumber: "21629281333",
   whatsappUrl: "https://wa.me/21629281333",
@@ -49,13 +49,13 @@ export const siteConfig = {
   favicon: "/pladet-favicon-green.png",
   appleIcon: "/apple-touch-icon.png",
   miniLogo: "/mini%20logo.png",
-  defaultOgImage: "/products.png",
+  defaultOgImage: "/catalogue/gamme.webp",
   cataloguePdfUrl: "/catalogue-pladet-emballages.pdf",
-  lastUpdated: "2026-07-02",
+  lastUpdated: "2026-12-13",
   social: {
     facebookUrl: "https://www.facebook.com/SARABELDI",
     linkedinUrl:
-      "https://www.linkedin.com/company/pladet-emballages/?lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3B79%2F5oB4sRu2%2F70UAOy51WA%3D%3D",
+      "https://www.linkedin.com/company/pladet-emballages/",
   },
 } as const
 

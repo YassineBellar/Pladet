@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Separator } from "@/components/ui/separator"
 import { ProductCard } from "@/components/product-card"
-import { dictionary, type Locale } from "@/lib/i18n"
+import { dictionary, getLocalizedProduct, type Locale } from "@/lib/i18n"
 import { products } from "@/lib/products"
 import { trackEvent } from "@/lib/analytics"
 import { siteConfig } from "@/lib/site"
@@ -59,6 +59,9 @@ const trustedCompanies = [
   { name: "Nejma", logo: "/nejma-logo-new.jpg", alt: "Nejma" },
   { name: "Safi", logo: "/safi-logo-new.png", alt: "Safi" },
   { name: "Olina", logo: "/olina-logo-new.png", alt: "Olina" },
+  { name: "El Fanak", logo: "/catalogue/el-fanak.webp", alt: "El Fanak" },
+  { name: "Polyoil", logo: "/catalogue/polyoil.webp", alt: "Polyoil" },
+  { name: "Alif", logo: "/catalogue/alif.webp", alt: "Alif" },
   { name: "SFBT", logo: "/sfbt logo.png", alt: "Logo SFBT" },
 ]
 
@@ -95,6 +98,17 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
     email: "",
     message: "",
   })
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("produit")
+    const product = products.find((item) => item.slug === slug)
+    if (!product) return
+    const name = getLocalizedProduct(product, locale).name
+    const message = locale === "fr"
+      ? `Bonjour, je souhaite un devis pour le produit « ${name} ».`
+      : `Hello, I would like a quote for the ${name}.`
+    setFormData((current) => current.message ? current : { ...current, message })
+  }, [locale])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -172,7 +186,8 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
         type: "success",
         message: t.contact.success,
       })
-      trackEvent("contact_form_success")
+      trackEvent("contact_form_success", { language: locale })
+      trackEvent("generate_lead", { method: "contact_form", language: locale })
       setFormData({ name: "", email: "", message: "" })
     } catch (error) {
       if (process.env.NODE_ENV !== "production") {
@@ -198,11 +213,11 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
   }
 
   const trackContactAction = (method: string) => {
-    trackEvent("contact_action", { method })
+    trackEvent("contact_action", { method, language: locale })
   }
 
   return (
-    <div className="min-h-screen bg-white relative">
+    <div lang={locale} className="min-h-screen bg-white relative">
       {/* Scroll Progress Bar */}
       <div className="fixed top-0 left-0 h-1 bg-[#8DC63F] z-[100]" style={{ width: `${scrollProgress}%` }} />
       <motion.header
@@ -302,7 +317,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
               </motion.button>
             </div>
 
-            <div className="hidden min-w-0 md:flex md:items-center md:justify-end">
+            <div className="hidden min-w-0 xl:flex xl:items-center xl:justify-end">
               <div className="flex min-w-0 items-center gap-4 lg:gap-7 xl:gap-9">
                 {navItems.map((item) => (
                   <motion.a
@@ -340,7 +355,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
               </div>
             </div>
 
-            <div className="absolute right-0 top-1/2 z-20 block -translate-y-1/2 md:hidden">
+            <div className="absolute right-0 top-1/2 z-20 block -translate-y-1/2 xl:hidden">
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -361,7 +376,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden"
+            className="xl:hidden"
           >
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white shadow-lg border-t border-gray-100">
               {navItems.map((item, index) => (
@@ -410,13 +425,13 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
         id={t.sectionIds.home}
         className="relative flex min-h-[calc(100svh-84px)] items-center overflow-hidden bg-black bg-cover bg-center md:min-h-[calc(100svh-120px)]"
         style={{
-          backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/industrial-plastic-containers.png')",
+          backgroundImage: "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/catalogue/gamme.webp')",
         }}
       >
         <video
           className="absolute inset-0 h-full w-full object-cover"
           src="/pladet.mp4"
-          poster="/industrial-plastic-containers.png"
+          poster="/catalogue/gamme.webp"
           autoPlay
           muted
           loop
@@ -522,7 +537,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
                 viewport={{ once: true }}
-                className="font-heading text-5xl font-bold uppercase tracking-[0.03em] text-black sm:text-6xl"
+                className="font-heading text-3xl min-[400px]:text-4xl font-bold uppercase tracking-[0.03em] text-black sm:text-6xl"
               >
                 {t.products.title}
               </motion.h2>
@@ -570,7 +585,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
               viewport={{ once: true }}
-              className="font-heading text-5xl font-bold uppercase tracking-[0.03em] text-black mb-6"
+              className="font-heading text-3xl min-[400px]:text-4xl font-bold uppercase tracking-[0.03em] text-black mb-6"
             >
               {t.about.title}
             </motion.h2>
@@ -582,7 +597,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
               <motion.img
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
-                src="/products.png"
+                src="/catalogue/gamme.webp"
                 alt={t.about.imageAlt}
                 loading="lazy"
                 decoding="async"
@@ -640,7 +655,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
               viewport={{ once: true }}
-              className="font-heading text-5xl font-bold uppercase tracking-[0.03em] text-black mb-6"
+              className="font-heading text-3xl min-[400px]:text-4xl font-bold uppercase tracking-[0.03em] text-black mb-6"
             >
               {t.references.title}
             </motion.h2>
@@ -653,12 +668,12 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
           <div className="relative overflow-hidden px-8 py-4 sm:px-10">
             <motion.div
               animate={{ x: ["0%", "-50%"] }}
-              transition={{ duration: 28, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+              transition={{ duration: 38.5, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
               whileHover={{ animationPlayState: "paused" }}
               className="flex w-max"
             >
               {[0, 1].map((groupIndex) => (
-                <div key={groupIndex} className="flex shrink-0 gap-6 px-3 sm:gap-8 sm:px-4">
+                <div key={groupIndex} aria-hidden={groupIndex === 1} className="flex shrink-0 gap-6 px-3 sm:gap-8 sm:px-4">
                   {trustedCompanies.map((partner) => (
                     <div key={`${groupIndex}-${partner.name}`} className="flex-shrink-0 py-3">
                       <motion.div
@@ -695,7 +710,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
               viewport={{ once: true }}
-              className="font-heading text-5xl font-bold uppercase tracking-[0.03em] text-black mb-6"
+              className="font-heading text-3xl min-[400px]:text-4xl font-bold uppercase tracking-[0.03em] text-black mb-6"
             >
               {t.certifications.title}
             </motion.h2>
@@ -774,7 +789,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
               viewport={{ once: true }}
-              className="font-heading text-5xl font-bold uppercase tracking-[0.03em] text-black mb-6"
+              className="font-heading text-3xl min-[400px]:text-4xl font-bold uppercase tracking-[0.03em] text-black mb-6"
             >
               {t.contact.title}
             </motion.h2>

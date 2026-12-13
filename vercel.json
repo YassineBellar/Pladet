@@ -1,17 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.pladet-emballages.com"
-        }
-      ],
-      "destination": "https://pladet-emballages.com/:path*",
-      "permanent": true
-    },
-    {
       "source": "/produits",
       "destination": "/#produits",
       "permanent": true

@@ -22,7 +22,7 @@ export const locales = ["fr", "en"] as const
 export const dictionary = {
   fr: {
     locale: "fr_TN",
-    languageName: "Francais",
+    languageName: "Français",
     homePath: "/",
     productsBasePath: "/produits",
     sectionIds: {
@@ -49,17 +49,17 @@ export const dictionary = {
     language: {
       frLabel: "FR",
       enLabel: "EN",
-      frAria: "Afficher le site en francais",
+      frAria: "Afficher le site en français",
       enAria: "View the website in English",
     },
     hero: {
-      h1: "Fabricant de bidons, bouchons et poignées plastiques",
+      h1: "PLADET EMBALLAGES · Fabricant d’emballages plastiques en Tunisie",
       displayTitleTop: "Solutions",
       displayTitleBottom: "d'Emballage",
-      subtitle: "Votre partenaire de confiance pour des solutions d'emballage plastique innovantes et durables",
+      subtitle: "Bidons en PEHD, bouchons et poignées pour les conditionneurs et industriels en Tunisie.",
       contactCta: "Nous Contacter",
       productsCta: "Voir nos Produits",
-      logoAria: "Retour a la section accueil",
+      logoAria: "Retour à la section accueil",
       menuOpen: "Ouvrir le menu",
       menuClose: "Fermer le menu",
     },
@@ -67,37 +67,37 @@ export const dictionary = {
       eyebrow: "Catalogue",
       title: "Nos Produits",
       subtitle:
-        "Decouvrez nos principales solutions d'emballage plastique, concues pour repondre aux exigences des secteurs industriels.",
+        "Choisissez un bidon selon sa capacité, un bouchon selon le col ou une poignée adaptée à votre contenant.",
       cardCta: "Voir le produit",
       cardAriaPrefix: "Voir le produit",
-      downloadCatalogue: "Telecharger le catalogue",
-      downloadTitle: "Telecharger le catalogue Pladet Emballages au format PDF",
+      downloadCatalogue: "Télécharger le catalogue",
+      downloadTitle: "Télécharger le catalogue Pladet Emballages au format PDF",
     },
     about: {
-      title: "A Propos de Nous",
+      title: "À propos de nous",
       since: "Depuis 2006",
       paragraph:
-        "Pladet Emballages est une entreprise tunisienne specialisee dans la fabrication de produits plastiques destines aux professionnels et aux industriels, notamment les bidons, les bouchons et les poignees. Presente sur le marche depuis 2006, notre societe s'est construite autour d'un engagement constant envers la qualite, la fiabilite et la satisfaction client. Grace a notre savoir-faire industriel et a notre capacite a assurer une production reguliere, nous accompagnons nos clients avec des produits pratiques, resistants et adaptes aux exigences de leurs activites.",
-      imageAlt: "Produits plastiques fabriques par Pladet Emballages",
-      stats: ["Depuis 2006", "500+ Clients Satisfaits", "Exigence qualite"],
+        "Depuis 2006, PLADET EMBALLAGES fabrique à Tunis des bidons, bouchons et poignées pour les professionnels. Nous accompagnons les conditionneurs de produits alimentaires, d’huiles, de lubrifiants et de détergents dans le choix du volume, de la fermeture et du mode de manutention adaptés à leur produit.",
+      imageAlt: "Produits plastiques fabriqués par Pladet Emballages",
+      stats: ["Depuis 2006", "500+ Clients Satisfaits", "Exigence qualité"],
     },
     references: {
       title: "Ils nous ont fait confiance",
       subtitle:
-        "Des entreprises de reference ont choisi Pladet Emballages pour leurs besoins en conditionnement plastique.",
+        "Des entreprises de référence ont choisi Pladet Emballages pour leurs besoins en conditionnement plastique.",
     },
     certifications: {
       title: "Nos Certifications",
-      subtitle: "Nos certifications temoignent de notre engagement envers la qualite et le respect des normes internationales.",
-      quality: "Certification Qualite",
-      award2024: "Marque de l'Annee 2024-2025",
-      award2025: "Marque de l'Annee 2025-2026",
+      subtitle: "Nos certifications témoignent de notre engagement envers la qualité et le respect des normes internationales.",
+      quality: "Certification Qualité",
+      award2024: "Marque de l’Année 2024-2025",
+      award2025: "Marque de l’Année 2025-2026",
     },
     contact: {
       title: "Contactez-Nous",
-      subtitle: "Pret a discuter de votre projet ? Notre equipe est la pour vous accompagner dans vos besoins d'emballage.",
+      subtitle: "Prêt à discuter de votre projet ? Notre équipe est là pour vous accompagner dans vos besoins d'emballage.",
       infoTitle: "Informations de Contact",
-      phone: "Telephone",
+      phone: "Téléphone",
       email: "E-mail",
       address: "Adresse",
       namePlaceholder: "Votre nom",
@@ -106,8 +106,8 @@ export const dictionary = {
       sending: "Envoi en cours...",
       submit: "Envoyer le Message",
       requiredError: "Veuillez remplir tous les champs obligatoires.",
-      success: "Votre message a ete envoye avec succes. Nous vous repondrons dans les plus brefs delais.",
-      failure: "L'envoi n'a pas abouti. Merci de nous contacter directement par e-mail a",
+      success: "Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais.",
+      failure: "L'envoi n'a pas abouti. Merci de nous contacter directement par e-mail à",
       mapsTitle: "Localisation Pladet Emballages",
       whatsappAria: "Contacter Pladet Emballages sur WhatsApp",
     },
@@ -116,28 +116,28 @@ export const dictionary = {
       products: "Produits",
       contact: "CONTACT",
       follow: "Suivez-Nous",
-      rights: "Tous droits reserves.",
-      logoAria: "Retour a l'accueil de Pladet Emballages",
+      rights: "Tous droits réservés.",
+      logoAria: "Retour à l'accueil de Pladet Emballages",
     },
     productPage: {
       breadcrumbLabel: "Fil d'Ariane",
       breadcrumbHome: "Accueil",
       breadcrumbProducts: "Produits",
-      backToProducts: "Retour aux produits",
-      contactCta: "Nous contacter",
-      detailsEyebrow: "Details techniques",
-      detailsTitle: "Caracteristiques generales",
+      backToProducts: "Retour àux produits",
+      contactCta: "Demander un devis",
+      detailsEyebrow: "Fiche produit",
+      detailsTitle: "Caractéristiques techniques",
       contactEyebrow: "Contact",
       contactTitle: "Besoin d'informations sur ce produit ?",
       contactText:
-        "Notre equipe reste a votre disposition pour toute demande de devis, information technique ou disponibilite produit.",
-      footerProducts: ["Bidon 5 L", "Bidon 20 L", "Bouchon 29/21", "Bouchon 35 mm", "Poignee 38 mm"],
+        "Indiquez la quantité souhaitée, le liquide à conditionner et vos contraintes de remplissage pour obtenir un devis.",
+      footerProducts: ["Bidon 5 L", "Bidon 20 L", "Bouchon 29/21", "Bouchon 35 mm", "Poignée 38 mm"],
     },
     productListing: {
-      title: "Catalogue de bidons, bouchons et poignees plastiques",
+      title: "Catalogue de bidons, bouchons et poignées plastiques",
       description:
-        "Consultez le catalogue Pladet Emballages: bidons plastiques, bouchons et poignees pour conditionnement professionnel et industriel.",
-      back: "Retour aux produits",
+        "Consultez le catalogue Pladet Emballages: bidons plastiques, bouchons et poignées pour conditionnement professionnel et industriel.",
+      back: "Retour àux produits",
       eyebrow: "Catalogue industriel",
       h1: "Produits Pladet Emballages",
       intro:
@@ -173,7 +173,7 @@ export const dictionary = {
     language: {
       frLabel: "FR",
       enLabel: "EN",
-      frAria: "Afficher le site en francais",
+      frAria: "Afficher le site en français",
       enAria: "View the website in English",
     },
     hero: {
@@ -181,7 +181,7 @@ export const dictionary = {
       displayTitleTop: "Packaging",
       displayTitleBottom: "Solutions",
       subtitle: "A trusted partner for durable plastic packaging solutions for professional and industrial customers",
-      contactCta: "Contact Us",
+      contactCta: "Request a quote",
       productsCta: "View Products",
       logoAria: "Back to the home section",
       menuOpen: "Open menu",
@@ -230,12 +230,12 @@ export const dictionary = {
       submit: "Send Message",
       requiredError: "Please complete all required fields.",
       success: "Your message has been sent successfully. We will get back to you as soon as possible.",
-      failure: "The message could not be sent. Please contact us directly by e-mail at",
+      failure: "The message could not be sent. Please contact us directly by e-mail àt",
       mapsTitle: "Pladet Emballages location",
       whatsappAria: "Contact Pladet Emballages on WhatsApp",
     },
     footer: {
-      intro: "A trusted partner for durable plastic packaging solutions for professional and industrial customers.",
+      intro: "A trusted partner for durable plastic packaging solutions for professional and industrial customers in Tunisia.",
       products: "Products",
       contact: "CONTACT",
       follow: "Follow Us",
@@ -247,7 +247,7 @@ export const dictionary = {
       breadcrumbHome: "Home",
       breadcrumbProducts: "Products",
       backToProducts: "Back to Products",
-      contactCta: "Contact Us",
+      contactCta: "Request a quote",
       detailsEyebrow: "Technical Details",
       detailsTitle: "Technical Characteristics",
       contactEyebrow: "Contact",
@@ -277,14 +277,12 @@ export const dictionary = {
 export const productTranslations: Record<string, ProductTranslation> = {
   "bidon-5l": {
     enSlug: "5l-plastic-jerry-can",
-    name: "5 L Plastic Jerry Can",
+    name: "5 L HDPE Jerry Can",
     category: "Jerry Cans",
-    shortDescription: "Plastic jerry can for professional liquid packaging.",
-    description:
-      "The 5 L plastic jerry can is a practical packaging solution for professional and industrial requirements.",
-    seoTitle: "5 L Plastic Jerry Can | Pladet Emballages",
-    seoDescription:
-      "5 L plastic jerry can for professional packaging, with material, colour and finish adapted to requirements.",
+    shortDescription: "Choose from 160 g, 180 g and 190 g versions with an integral handle.",
+    description: "Choose from 160 g, 180 g and 190 g versions with an integral handle. For olive oil or other edible oils, specify the liquid and filling conditions so the sales team can confirm the suitability of the selected version.",
+    seoTitle: "5 L HDPE Jerry Can in Tunisia | Pladet Emballages",
+    seoDescription: "5 L HDPE Jerry Can from Pladet Emballages in Tunisia. Choose from 160 g, 180 g and 190 g versions with an integral handle.",
     imageAlt: "Yellow 5 litre plastic jerry can manufactured by Pladet Emballages",
   },
   "bidon-475l": {
@@ -319,12 +317,12 @@ export const productTranslations: Record<string, ProductTranslation> = {
   },
   "bidon-10l": {
     enSlug: "10l-plastic-jerry-can",
-    name: "10 L Plastic Jerry Can",
+    name: "10 L HDPE Jerry Can",
     category: "Jerry Cans",
-    shortDescription: "Higher-capacity plastic jerry can for storage and liquid packaging.",
-    description: "The 10 L plastic jerry can supports storage, handling and transport requirements.",
-    seoTitle: "10 L Plastic Jerry Can | Pladet Emballages",
-    seoDescription: "10 L plastic jerry can for liquid storage and packaging requirements.",
+    shortDescription: "A 375 ± 5 g jerry can with an integral handle.",
+    description: "A 375 ± 5 g jerry can with an integral handle. The brimful capacity is 11,130 ± 300 ml. Check the thread profile against your closure before ordering.",
+    seoTitle: "10 L HDPE Jerry Can in Tunisia | Pladet Emballages",
+    seoDescription: "10 L HDPE Jerry Can from Pladet Emballages in Tunisia. A 375 ± 5 g jerry can with an integral handle.",
     imageAlt: "10 litre plastic jerry can manufactured by Pladet Emballages",
   },
   "bidon-20l": {
@@ -349,33 +347,32 @@ export const productTranslations: Record<string, ProductTranslation> = {
   },
   "bouchon-29-21-monopiece": {
     enSlug: "29-21-one-piece-pet-cap",
-    name: "29/21 One-Piece PET Cap",
+    name: "29/21 One-Piece PE Cap",
     category: "Caps",
-    shortDescription: "One-piece 29/21 PET cap for compatible professional containers.",
-    description: "The 29/21 one-piece PET cap is a compact closure solution for compatible containers.",
-    seoTitle: "29/21 One-Piece PET Cap | Pladet Emballages",
-    seoDescription: "29/21 one-piece PET cap for professional closure of compatible containers.",
-    imageAlt: "29/21 one-piece PET plastic cap manufactured by Pladet Emballages",
+    shortDescription: "A one-piece polyethylene closure weighing 2 ± 0.5 g.",
+    description: "A one-piece polyethylene closure weighing 2 ± 0.5 g. Its 30.6 mm outside diameter and 13.6 mm height help determine clearance on the capping line.",
+    seoTitle: "29/21 One-Piece PE Cap in Tunisia | Pladet Emballages",
+    seoDescription: "29/21 One-Piece PE Cap from Pladet Emballages in Tunisia. A one-piece polyethylene closure weighing 2 ± 0.5 g.",
+    imageAlt: "29/21 one-piece polyethylene cap manufactured by Pladet Emballages",
   },
   "bouchon-35mm": {
     enSlug: "35mm-plastic-cap",
-    name: "35 mm Plastic Cap",
+    name: "35 mm HDPE Cap",
     category: "Caps",
-    shortDescription: "Adaptable plastic closure for professional packaging.",
-    description: "The 35 mm plastic cap is designed for compatible containers in professional packaging contexts.",
-    seoTitle: "35 mm Plastic Cap | Pladet Emballages",
-    seoDescription: "35 mm plastic cap for compatible containers and professional packaging requirements.",
+    shortDescription: "The documented red version weighs 5.4 g and has a single-start thread with a 4 mm pitch.",
+    description: "The documented red version weighs 5.4 g and has a single-start thread with a 4 mm pitch. Check the container neck profile before ordering.",
+    seoTitle: "35 mm HDPE Cap in Tunisia | Pladet Emballages",
+    seoDescription: "35 mm HDPE Cap from Pladet Emballages in Tunisia. The documented red version weighs 5.4 g and has a single-start thread with a 4 mm pitch.",
     imageAlt: "35 mm plastic cap manufactured by Pladet Emballages",
   },
   "bouchon-38mm": {
     enSlug: "38mm-plastic-cap",
-    name: "38 mm Plastic Cap",
+    name: "38 mm HDPE Beverage Cap",
     category: "Caps",
-    shortDescription: "Plastic cap for reliable closure of compatible jerry cans or bottles.",
-    description: "The 38 mm plastic cap is designed for compatible containers and professional use.",
-    seoTitle: "38 mm Plastic Cap | Pladet Emballages",
-    seoDescription:
-      "38 mm PEHD plastic cap available in several colours for compatible professional containers.",
+    shortDescription: "This injection-moulded HDPE closure is intended for beverage packaging.",
+    description: "This injection-moulded HDPE closure is intended for beverage packaging. The nominal neck size is 38 mm and the outside diameter of the cap is 40.6 mm.",
+    seoTitle: "38 mm HDPE Beverage Cap in Tunisia | Pladet Emballages",
+    seoDescription: "38 mm HDPE Beverage Cap from Pladet Emballages in Tunisia. This injection-moulded HDPE closure is intended for beverage packaging.",
     imageAlt: "38 mm plastic cap manufactured by Pladet Emballages",
   },
   "bouchon-4048mm": {
@@ -390,12 +387,12 @@ export const productTranslations: Record<string, ProductTranslation> = {
   },
   "poignee-38mm": {
     enSlug: "38mm-plastic-handle",
-    name: "38 mm Plastic Handle",
+    name: "38 mm Handle for Beverage Containers",
     category: "Handles",
-    shortDescription: "Plastic handle for compatible containers.",
-    description: "The 38 mm plastic handle supports handling of compatible containers.",
-    seoTitle: "38 mm Plastic Handle | Pladet Emballages",
-    seoDescription: "38 mm plastic handle for compatible jerry cans and containers.",
+    shortDescription: "An injection-moulded HDPE handle for compatible beverage containers.",
+    description: "An injection-moulded HDPE handle for compatible beverage containers. Check the neck geometry and intended carrying load when specifying a new container.",
+    seoTitle: "38 mm Handle for Beverage Containers in Tunisia | Pladet Emballages",
+    seoDescription: "38 mm Handle for Beverage Containers from Pladet Emballages in Tunisia. An injection-moulded HDPE handle for compatible beverage containers.",
     imageAlt: "38 mm plastic handle manufactured by Pladet Emballages",
   },
   "poignee-4048mm": {
@@ -422,7 +419,7 @@ function translateTechnicalValue(detail: TechnicalDetail, index: number, product
   if (index === 4) return "Colours according to customer requirements"
   if (index === 5) return "Compatibility according to container model"
   if (index === 6) return "Finishes and colours adaptable to requirements"
-  return detail.value
+  return detail.value.replace("PEHD", "HDPE").replace(/(\d),(\d)/g, "$1.$2")
 }
 
 export function getProductPath(product: Product, locale: Locale) {
@@ -458,8 +455,8 @@ export function getLocalizedProduct(product: Product, locale: Locale) {
     seoDescription: translation.seoDescription,
     imageAlt: translation.imageAlt,
     technicalDetails: product.technicalDetails.map((detail, index) => ({
-      label: technicalLabelsEn[index] ?? detail.label,
-      value: translateTechnicalValue(detail, index, product),
+      label: detail.labelEn ?? technicalLabelsEn[index] ?? detail.label,
+      value: detail.labelEn ? (detail.valueEn ?? detail.value) : translateTechnicalValue(detail, index, product),
     })),
   }
 }
@@ -504,11 +501,11 @@ export function getHomeMetadata(locale: Locale): Metadata {
   const isEnglish = locale === "en"
   const currentPath = isEnglish ? "/en" : "/"
   const title = isEnglish
-    ? "Pladet Emballages | Plastic Packaging"
-    : "Pladet Emballages | Emballages plastiques"
+    ? "PLADET EMBALLAGES | Plastic Packaging Manufacturer in Tunisia"
+    : "PLADET EMBALLAGES | Fabricant de bidons et bouchons en Tunisie"
   const description = isEnglish
-    ? "Pladet Emballages manufactures plastic jerry cans, caps and handles for professional and industrial customers."
-    : "Pladet Emballages fabrique des bidons, bouchons et poignées plastiques destinés aux professionnels et aux industriels."
+    ? "Pladet Emballages manufactures plastic jerry cans, caps and handles for professional and industrial customers in Tunisia."
+    : "Fabricant à Tunis de bidons en PEHD de 1,5 à 20 litres, de bouchons et de poignées plastiques. Consultez les caractéristiques et demandez un devis industriel."
 
   return {
     title: { absolute: title },
@@ -522,8 +519,8 @@ export function getHomeMetadata(locale: Locale): Metadata {
       images: [
         {
           url: absoluteAssetUrl(siteConfig.defaultOgImage),
-          width: 1200,
-          height: 630,
+          width: 1449,
+          height: 1086,
           alt: dictionary[locale].about.imageAlt,
         },
       ],

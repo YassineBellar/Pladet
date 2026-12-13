@@ -1,13 +1,13 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { GoogleAnalytics } from "@next/third-parties/google"
+import Script from "next/script"
 
 import { absoluteAssetUrl, absoluteUrl, siteConfig } from "@/lib/site"
 import { getOrganizationJsonLd, safeJsonLd } from "@/lib/seo"
 import "./globals.css"
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-C24FX01Z4R"
+const gaId = process.env.VERCEL_ENV === "preview" ? undefined : process.env.NEXT_PUBLIC_GA_ID || "G-C24FX01Z4R"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: absoluteAssetUrl(siteConfig.defaultOgImage),
-        width: 1200,
-        height: 630,
+        width: 1449,
+        height: 1086,
         alt: "Produits plastiques fabriqués par Pladet Emballages",
       },
     ],
@@ -94,6 +94,14 @@ export default function RootLayout({
   return (
     <html lang={siteConfig.language} className="antialiased">
       <head>
+        {gaId && (
+          <script dangerouslySetInnerHTML={{ __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', ${safeJsonLd(gaId)});
+          ` }} />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(getOrganizationJsonLd()) }}
@@ -101,8 +109,8 @@ export default function RootLayout({
       </head>
       <body className="font-sans">
         {children}
+        {gaId && <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />}
       </body>
-      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>
   )
 }

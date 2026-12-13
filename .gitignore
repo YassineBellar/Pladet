@@ -24,3 +24,8 @@ Thumbs.db
 
 *.tsbuildinfo
 next-env.d.ts
+
+# Local source documents and private audit deliverables
+/fiches techniques/
+/public/2eme tranche 25.pdf
+/output/

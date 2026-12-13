@@ -1,6 +1,6 @@
 import type { Product } from "@/lib/products"
 import { dictionary, getLocalizedProduct, getProductPath, type Locale } from "@/lib/i18n"
-import { absoluteAssetUrl, absoluteUrl, siteConfig } from "@/lib/site"
+import { absoluteAssetUrl, absoluteUrl, getSocialProfiles, siteConfig } from "@/lib/site"
 
 export function safeJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c")
@@ -9,7 +9,7 @@ export function safeJsonLd(data: unknown) {
 export function getOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     "@id": `${absoluteUrl("/")}#organization`,
     name: siteConfig.name,
     alternateName: "Pladet",
@@ -19,6 +19,15 @@ export function getOrganizationJsonLd() {
       url: absoluteAssetUrl(siteConfig.organizationLogo),
     },
     email: siteConfig.email,
+    telephone: siteConfig.phonePrimaryHref.slice(4),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "53 rue de l’Énergie, Charguia 1",
+      addressLocality: "Tunis",
+      addressCountry: "TN",
+    },
+    sameAs: getSocialProfiles(),
+    hasMap: siteConfig.mapsUrl,
   }
 }
 
@@ -27,15 +36,16 @@ export function getWebsiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.name,
-    alternateName: ["Pladet", siteConfig.name],
+    publisher: { "@id": `${absoluteUrl("/")}#organization` },
+    inLanguage: ["fr", "en"],
     url: absoluteUrl("/"),
   }
 }
 
 export function getProductJsonLd(product: Product, locale: Locale = "fr") {
   const localizedProduct = getLocalizedProduct(product, locale)
-  const materialDetail = product.technicalDetails.find((detail) =>
-    detail.label.toLowerCase().includes("mati"),
+  const materialDetail = localizedProduct.technicalDetails.find((detail) =>
+    ["Matière", "Material"].includes(detail.label),
   )
 
   return {
@@ -51,10 +61,15 @@ export function getProductJsonLd(product: Product, locale: Locale = "fr") {
     manufacturer: {
       "@type": "Organization",
       name: siteConfig.name,
-      url: absoluteUrl(locale === "en" ? "/en" : "/"),
+      "@id": `${absoluteUrl("/")}#organization`,
     },
     category: localizedProduct.category,
     material: materialDetail?.value,
+    additionalProperty: localizedProduct.technicalDetails.filter((detail) => detail !== materialDetail).map((detail) => ({
+      "@type": "PropertyValue",
+      name: detail.label,
+      value: detail.value,
+    })),
     url: absoluteUrl(getProductPath(product, locale)),
   }
 }

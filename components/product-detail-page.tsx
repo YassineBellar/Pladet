@@ -1,9 +1,10 @@
 import Link from "next/link"
 import { ArrowLeft, Mail, MapPin, Phone } from "lucide-react"
 
+import { ProductContactLink } from "@/components/product-contact-link"
 import { AnalyticsEvent } from "@/components/analytics-event"
 import { dictionary, getLocalizedProduct, getProductPath, type Locale } from "@/lib/i18n"
-import type { Product } from "@/lib/products"
+import { products, type Product } from "@/lib/products"
 import { getProductBreadcrumbJsonLd, getProductJsonLd, safeJsonLd } from "@/lib/seo"
 import { siteConfig } from "@/lib/site"
 
@@ -18,10 +19,16 @@ export function ProductDetailPage({ product, locale }: ProductDetailProps) {
   const homeHref = locale === "en" ? "/en/#home" : "/#accueil"
   const productsHref = locale === "en" ? "/en/#products" : "/#produits"
   const contactHref = locale === "en" ? "/en/#contact" : "/#contact"
+  const quoteHref = `${locale === "fr" ? "/" : "/en/"}?produit=${product.slug}#contact`
+  const family = product.id.split("-")[0]
+  const related = products.filter((item) =>
+    item.id !== product.id && (item.id.startsWith(family + "-") ||
+      (family !== "bidon" && item.id.split("-")[1] === product.id.split("-")[1])),
+  )
   const otherLocaleHref = locale === "en" ? getProductPath(product, "fr") : getProductPath(product, "en")
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-white text-neutral-950">
+    <main lang={locale} className="min-h-screen overflow-x-hidden bg-white text-neutral-950">
       <AnalyticsEvent
         eventName="product_detail_view"
         params={{
@@ -90,7 +97,7 @@ export function ProductDetailPage({ product, locale }: ProductDetailProps) {
               {productView.description}
             </p>
             <Link
-              href={contactHref}
+              href={quoteHref}
               className="mt-8 inline-flex w-fit items-center justify-center rounded-md bg-[#8DC63F] px-6 py-3 text-sm font-bold uppercase tracking-[0.08em] text-neutral-950 transition hover:bg-[#7BB530]"
             >
               {t.productPage.contactCta}
@@ -139,6 +146,19 @@ export function ProductDetailPage({ product, locale }: ProductDetailProps) {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <h2 className="font-heading text-2xl font-bold">{locale === "fr" ? "Comparer les formats du catalogue" : "Compare catalogue formats"}</h2>
+        <ul className="mt-4 flex flex-wrap gap-3">
+          {related.map((item) => (
+            <li key={item.id}>
+              <Link href={getProductPath(item, locale)} className="inline-block rounded-md border border-neutral-300 px-4 py-2 font-semibold hover:border-[#5f8f20]">
+                {getLocalizedProduct(item, locale).name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="bg-[#151815] text-white">
         <div className="mx-auto grid max-w-7xl min-w-0 gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-8 lg:py-16">
           <div className="min-w-0 max-w-2xl">
@@ -150,25 +170,30 @@ export function ProductDetailPage({ product, locale }: ProductDetailProps) {
             </h2>
             <p className="mt-4 break-words text-base leading-7 text-neutral-300">{t.productPage.contactText}</p>
             <Link
-              href={contactHref}
+              href={quoteHref}
               className="mt-8 inline-flex w-fit items-center justify-center rounded-md bg-[#8DC63F] px-6 py-3 text-sm font-bold uppercase tracking-[0.08em] text-neutral-950 transition hover:bg-[#7BB530]"
             >
               {t.productPage.contactCta}
             </Link>
           </div>
           <div className="grid min-w-0 gap-4">
+            <ProductContactLink method="whatsapp" productSlug={product.slug} locale={locale}
+              href={`${siteConfig.whatsappUrl}?text=${encodeURIComponent(locale === "fr" ? `Bonjour, je souhaite un devis pour le produit « ${productView.name} ».` : `Hello, I would like a quote for the ${productView.name}.`)}`}
+              className="w-fit font-semibold text-[#8DC63F] underline underline-offset-4">
+              {locale === "fr" ? "Contacter le service commercial sur WhatsApp" : "Contact sales on WhatsApp"}
+            </ProductContactLink>
             <div className="flex gap-4 border-b border-white/10 pb-4">
               <Phone className="mt-1 size-5 shrink-0 text-[#8DC63F]" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{t.contact.phone}</p>
                 <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-base font-semibold">
-                  <a href={siteConfig.phonePrimaryHref} className="transition hover:text-[#8DC63F]">
+                  <ProductContactLink method="phone_primary" productSlug={product.slug} locale={locale} href={siteConfig.phonePrimaryHref} className="transition hover:text-[#8DC63F]">
                     {siteConfig.phonePrimary}
-                  </a>
+                  </ProductContactLink>
                   <span className="text-neutral-500">/</span>
-                  <a href={siteConfig.phoneSecondaryHref} className="transition hover:text-[#8DC63F]">
+                  <ProductContactLink method="phone_secondary" productSlug={product.slug} locale={locale} href={siteConfig.phoneSecondaryHref} className="transition hover:text-[#8DC63F]">
                     {siteConfig.phoneSecondary}
-                  </a>
+                  </ProductContactLink>
                 </div>
               </div>
             </div>
@@ -176,9 +201,9 @@ export function ProductDetailPage({ product, locale }: ProductDetailProps) {
               <Mail className="mt-1 size-5 shrink-0 text-[#8DC63F]" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{t.contact.email}</p>
-                <a href={siteConfig.emailHref} className="mt-1 inline-block break-all text-base font-semibold transition hover:text-[#8DC63F]">
+                <ProductContactLink method="email" productSlug={product.slug} locale={locale} href={siteConfig.emailHref} className="mt-1 inline-block break-all text-base font-semibold transition hover:text-[#8DC63F]">
                   {siteConfig.email}
-                </a>
+                </ProductContactLink>
               </div>
             </div>
             <div className="flex gap-4">

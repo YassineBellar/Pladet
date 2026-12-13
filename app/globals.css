@@ -155,3 +155,10 @@ html {
   background: #8dc63f;
   color: #111111;
 }
+
+@media (scripting: none) {
+  section [style*="opacity:0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
