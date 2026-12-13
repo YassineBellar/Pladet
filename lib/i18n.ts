@@ -500,9 +500,7 @@ export function getSitemapAlternates(frPath: string, enPath: string) {
 export function getHomeMetadata(locale: Locale): Metadata {
   const isEnglish = locale === "en"
   const currentPath = isEnglish ? "/en" : "/"
-  const title = isEnglish
-    ? "PLADET EMBALLAGES | Plastic Packaging Manufacturer in Tunisia"
-    : "PLADET EMBALLAGES | Fabricant de bidons et bouchons en Tunisie"
+  const title = siteConfig.defaultTitle
   const description = isEnglish
     ? "Pladet Emballages manufactures plastic jerry cans, caps and handles for professional and industrial customers in Tunisia."
     : "Fabricant à Tunis de bidons en PEHD de 1,5 à 20 litres, de bouchons et de poignées plastiques. Consultez les caractéristiques et demandez un devis industriel."
