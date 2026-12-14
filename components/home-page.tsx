@@ -81,7 +81,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
   const navItems = [
     { id: t.sectionIds.home, label: t.nav.home },
     { id: t.sectionIds.about, label: t.nav.about },
-    { id: t.sectionIds.products, label: t.nav.products, href: t.productsBasePath },
+    { id: t.sectionIds.products, label: t.nav.products, href: t.productsSectionHref },
     { id: t.sectionIds.references, label: t.nav.references },
     { id: t.sectionIds.certifications, label: t.nav.certifications },
     { id: t.sectionIds.contact, label: t.nav.contact },
@@ -390,7 +390,10 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
                   transition={{ delay: index * 0.05, duration: 0.3 }}
                   whileHover={{ x: 8 }}
                   onClick={(event) => {
-                    if (item.href) return
+                    if (item.href) {
+                      setIsMenuOpen(false)
+                      return
+                    }
                     event.preventDefault()
                     scrollToSection(item.id)
                   }}
@@ -514,7 +517,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
                   variant="outline"
                   className="h-12 w-full rounded-md border border-[#8DC63F] bg-transparent px-8 text-sm font-bold uppercase tracking-[0.08em] text-white transition-all duration-300 hover:scale-105 hover:border-[#8DC63F] hover:bg-[#8DC63F] hover:text-[#1A1A1A] sm:w-auto sm:px-10"
                 >
-                  <Link href={t.productsBasePath}>{t.hero.productsCta}</Link>
+                  <Link href={t.productsSectionHref}>{t.hero.productsCta}</Link>
                 </Button>
               </motion.div>
             </motion.div>
@@ -523,7 +526,7 @@ export default function PladetEmballages({ locale = "fr" }: HomePageProps) {
       </section>
 
       {/* Produits */}
-      <section id={t.sectionIds.products} className="bg-white py-20 sm:py-24 lg:py-28">
+      <section id={t.sectionIds.products} className="scroll-mt-24 md:scroll-mt-32 bg-white py-20 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             {...fadeIn}

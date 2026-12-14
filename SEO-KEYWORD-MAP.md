@@ -7,7 +7,7 @@ These keywords are initial targeting hypotheses. Refine them with Google Search 
 | Page | Primary targeting |
 | --- | --- |
 | `/` | fabricant de produits plastiques en Tunisie; fabricant de bidons plastiques; fabricant de bouchons plastiques; fabricant de poignees plastiques |
-| `/produits/` | catalogue bidons plastiques; catalogue bouchons plastiques; catalogue poignees plastiques |
+| `/#produits` | catalogue bidons plastiques; catalogue bouchons plastiques; catalogue poignees plastiques |
 | `/produits/bidon-5l/` | bidon plastique 5 L; bidon PEHD 5 L |
 | `/produits/bidon-475l/` | bidon plastique 4.75 L; bidon PEHD 4.75 L |
 | `/produits/bidon-3l/` | bidon plastique 3 L; bidon PEHD 3 L |
@@ -27,7 +27,7 @@ These keywords are initial targeting hypotheses. Refine them with Google Search 
 | Page | Primary targeting |
 | --- | --- |
 | `/en/` | plastic products manufacturer Tunisia; plastic jerry can manufacturer Tunisia; plastic cap manufacturer Tunisia; plastic handle manufacturer Tunisia |
-| `/en/products/` | plastic jerry cans catalogue; plastic caps catalogue; plastic handles catalogue |
+| `/en/#products` | plastic jerry cans catalogue; plastic caps catalogue; plastic handles catalogue |
 | `/en/products/5l-plastic-jerry-can/` | 5 L plastic jerry can; 5 L PEHD jerry can |
 | `/en/products/4-75l-plastic-jerry-can/` | 4.75 L plastic jerry can; 4.75 L PEHD jerry can |
 | `/en/products/3l-plastic-jerry-can/` | 3 L plastic jerry can; 3 L PEHD jerry can |

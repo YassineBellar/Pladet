@@ -24,7 +24,7 @@ export const dictionary = {
     locale: "fr_TN",
     languageName: "Français",
     homePath: "/",
-    productsBasePath: "/produits/",
+    productsSectionHref: "/#produits",
     sectionIds: {
       home: "accueil",
       about: "a-propos",
@@ -133,22 +133,12 @@ export const dictionary = {
         "Indiquez la quantité souhaitée, le liquide à conditionner et vos contraintes de remplissage pour obtenir un devis.",
       footerProducts: ["Bidon 5 L", "Bidon 20 L", "Bouchon 29/21", "Bouchon 35 mm", "Poignée 38 mm"],
     },
-    productListing: {
-      title: "Catalogue de bidons, bouchons et poignées plastiques",
-      description:
-        "Consultez le catalogue Pladet Emballages: bidons plastiques, bouchons et poignées pour conditionnement professionnel et industriel.",
-      back: "Retour aux produits",
-      eyebrow: "Catalogue industriel",
-      h1: "Produits Pladet Emballages",
-      intro:
-        "Retrouvez les produits disponibles en catalogue pour le conditionnement, la fermeture et la manutention de contenants plastiques professionnels.",
-    },
   },
   en: {
     locale: "en_US",
     languageName: "English",
     homePath: "/en",
-    productsBasePath: "/en/products/",
+    productsSectionHref: "/en/#products",
     sectionIds: {
       home: "home",
       about: "about",
@@ -260,16 +250,6 @@ export const dictionary = {
         "35 mm Plastic Cap",
         "38 mm Plastic Handle",
       ],
-    },
-    productListing: {
-      title: "Plastic jerry cans, caps and handles catalogue",
-      description:
-        "View the Pladet Emballages catalogue: plastic jerry cans, caps and handles for professional and industrial packaging.",
-      back: "Back to Products",
-      eyebrow: "Industrial Catalogue",
-      h1: "Pladet Emballages Products",
-      intro:
-        "Find catalogue products for plastic packaging, closure and handling requirements for professional containers.",
     },
   },
 } as const
@@ -503,28 +483,10 @@ export function getHomeMetadata(locale: Locale): Metadata {
     ? "Pladet Emballages manufactures plastic jerry cans, caps and handles for professional and industrial customers in Tunisia."
     : "Fabricant à Tunis de bidons en PEHD de 1,5 à 20 litres, de bouchons et de poignées plastiques. Consultez les caractéristiques et demandez un devis industriel."
 
-  return buildLandingMetadata(locale, currentPath, "/", "/en/", title, description)
-}
-
-export function getCatalogueMetadata(locale: Locale): Metadata {
-  const { productListing, productsBasePath } = dictionary[locale]
-  return buildLandingMetadata(
-    locale,
-    productsBasePath,
-    dictionary.fr.productsBasePath,
-    dictionary.en.productsBasePath,
-    `${productListing.title} | ${siteConfig.name}`,
-    productListing.description,
-  )
-}
-
-function buildLandingMetadata(
-  locale: Locale, currentPath: string, frPath: string, enPath: string, title: string, description: string,
-): Metadata {
   return {
     title: { absolute: title },
     description,
-    alternates: getPageLanguageAlternates(currentPath, locale, frPath, enPath),
+    alternates: getPageLanguageAlternates(currentPath, locale, "/", "/en/"),
     openGraph: {
       title,
       description,

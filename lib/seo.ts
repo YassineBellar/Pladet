@@ -92,7 +92,7 @@ export function getProductBreadcrumbJsonLd(product: Product, locale: Locale = "f
         "@type": "ListItem",
         position: 2,
         name: t.breadcrumbProducts,
-        item: absoluteUrl(dictionary[locale].productsBasePath),
+        item: absoluteUrl(dictionary[locale].productsSectionHref),
       },
       {
         "@type": "ListItem",

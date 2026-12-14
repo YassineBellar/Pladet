@@ -5,16 +5,16 @@
 French pages:
 
 - `/`
-- `/produits/`
+- `/#produits` (homepage section)
 - `/produits/[slug]/`
 
 English pages:
 
 - `/en/`
-- `/en/products/`
+- `/en/#products` (homepage section)
 - `/en/products/[slug]/`
 
-All routes are statically generated and remain compatible with the current static export workflow.
+Next.js prerenders both homepages and the product detail pages. The former catalogue URLs redirect to the corresponding homepage sections.
 
 ## Translation Structure
 
@@ -74,8 +74,6 @@ Each translated page pair includes reciprocal alternates:
 
 - French homepage;
 - English homepage;
-- French product listing;
-- English product listing;
 - every French product page;
 - every English product page.
 

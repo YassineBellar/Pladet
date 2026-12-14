@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-import { dictionary, getProductPath, getSitemapAlternates } from "@/lib/i18n"
+import { getProductPath, getSitemapAlternates } from "@/lib/i18n"
 import { products } from "@/lib/products"
 import { absoluteAssetUrl, absoluteUrl, siteConfig } from "@/lib/site"
 
@@ -24,10 +24,6 @@ function entry(
 export default function sitemap(): MetadataRoute.Sitemap {
   const homeAlternates = getSitemapAlternates("/", "/en")
 
-  const frCatalogue = dictionary.fr.productsBasePath
-  const enCatalogue = dictionary.en.productsBasePath
-  const catalogueAlternates = getSitemapAlternates(frCatalogue, enCatalogue)
-
   return [
     entry("/", homeAlternates, {
       changeFrequency: "monthly",
@@ -39,8 +35,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [absoluteAssetUrl(siteConfig.defaultOgImage), absoluteAssetUrl(siteConfig.logo)],
     }),
-    entry(frCatalogue, catalogueAlternates),
-    entry(enCatalogue, catalogueAlternates),
     ...products.flatMap((product) => {
       const frPath = getProductPath(product, "fr")
       const enPath = getProductPath(product, "en")

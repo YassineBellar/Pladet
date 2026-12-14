@@ -9,6 +9,8 @@ const nextConfig = {
         destination: "https://pladet-emballages.com/:path",
         permanent: true,
       },
+      { source: "/produits/", destination: "/#produits", permanent: true },
+      { source: "/en/products/", destination: "/en/#products", permanent: true },
     ]
   },
   images: {
